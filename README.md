@@ -15,12 +15,30 @@ Wi-Fi models, see
 
 ## Supported devices
 
-| Gizwits product key | Device |
-|---|---|
-| `ef4649b70d9a4c0aac513df7c4803a2d` | Bluetooth aquarium pump |
-| `0bc0064708414a2593b2390ca9dbfff1` | Bluetooth wavemaker |
+Jebao and Jecod sell the same pumps under both names. What matters is the controller, so
+support is decided by its Gizwits product key, not by the name on the box.
 
-The controllers do not report their exact model over Bluetooth.
+| | Bluetooth wavemaker | Bluetooth return pump |
+|---|---|---|
+| Product key | `0bc0064708414a2593b2390ca9dbfff1` | `ef4649b70d9a4c0aac513df7c4803a2d` |
+| Tested | Two linked wavemakers | One pump |
+| Expected to work, not confirmed | **DWP** 3, 5, 9, 16<br>**DCW** 70, 90, 120, 150<br>**DLW** 5, 10, 20, 30<br>**DMP**, Bluetooth-only versions | **DEP** 5000, 6500, 8500, 10000 |
+
+The controllers do not report their model name, so the tested units are listed by type. The
+"expected" models are sold as Bluetooth-controlled and use the Jebao Aqua app. The DWP, DCW
+and DLW manual also describes the same modes and limits as the tested wavemakers.
+
+**Not supported:**
+
+- Wi-Fi and Wi-Fi + Bluetooth models, such as MLW, MOW, MDP and GDP. Some DMP pumps are
+  Wi-Fi + Bluetooth too. Try
+  [jebao_aqua-homeassistant](https://github.com/chrisc123/jebao_aqua-homeassistant).
+- Other Bluetooth devices: lights, dosing pumps, feeders, filters and pond pumps. They may
+  still be discovered, because they use the same Bluetooth name. Do not add them.
+
+Does yours work, or not? Please
+[open an issue](https://github.com/a-monteiro/jebao-aqua-ble/issues) with the model printed
+on the controller, so it can be listed here.
 
 ## What you get
 
