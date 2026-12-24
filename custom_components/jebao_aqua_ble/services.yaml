@@ -1,0 +1,59 @@
+set_schedule:
+  target:
+    entity:
+      integration: jebao_aqua_ble
+      domain: switch
+  fields:
+    blocks:
+      required: true
+      example: >-
+        [{"start": "08:00", "end": "22:00", "mode": "random", "level": 85},
+        {"start": "22:00", "end": "08:00", "mode": "constant", "level": 50}]
+      selector:
+        object:
+          multiple: true
+          label_field: start
+          description_field: mode
+          translation_key: blocks
+          fields:
+            start:
+              required: true
+              selector:
+                time:
+            end:
+              required: true
+              selector:
+                time:
+            mode:
+              required: true
+              selector:
+                select:
+                  translation_key: program_mode
+                  options:
+                    - auto
+                    - classic
+                    - sine
+                    - random
+                    - constant
+                    - stop
+            level:
+              selector:
+                number:
+                  min: 30
+                  max: 100
+                  unit_of_measurement: "%"
+            frequency:
+              selector:
+                number:
+                  min: 5
+                  max: 100
+            pulse_type:
+              selector:
+                select:
+                  translation_key: pulse_type
+                  options:
+                    - pulse
+                    - cross_flow
+    start_program:
+      selector:
+        boolean:

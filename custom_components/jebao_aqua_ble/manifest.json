@@ -1,0 +1,23 @@
+{
+  "domain": "jebao_aqua_ble",
+  "name": "Jebao Aqua BLE",
+  "bluetooth": [
+    {
+      "local_name": "XPG-GAgent-*",
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@a-monteiro"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/a-monteiro/jebao-aqua-ble",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/a-monteiro/jebao-aqua-ble/issues",
+  "requirements": [],
+  "version": "0.4.0"
+}

@@ -1,0 +1,27 @@
+name: Bug report
+description: Something does not work
+body:
+  - type: input
+    attributes:
+      label: Integration and Home Assistant versions
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Pump or wavemaker model
+      description: As printed on the controller, for example MLW-20.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Debug log
+      description: >-
+        Debug logs contain the Bluetooth address and passcode of your pump.
+        Remove them before posting (the passcode is in the cmd=0007 line and
+        the TX line right after it).
+      render: text

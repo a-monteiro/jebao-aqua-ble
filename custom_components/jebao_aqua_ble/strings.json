@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add Jebao BLE controller",
+        "data": {
+          "address": "Bluetooth address",
+          "name": "Name",
+          "model": "Controller type"
+        }
+      },
+      "confirm": {
+        "title": "Add Jebao BLE controller {address}",
+        "data": {
+          "name": "Name",
+          "model": "Controller type"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Enter a Bluetooth address such as AA:BB:CC:DD:EE:FF"
+    },
+    "abort": {
+      "already_configured": "Device is already configured"
+    }
+  },
+  "entity": {
+    "switch": {
+      "power": {
+        "name": "Power"
+      },
+      "feeding": {
+        "name": "Feeding"
+      },
+      "pause_bluetooth": {
+        "name": "Pause Bluetooth"
+      },
+      "program": {
+        "name": "Program"
+      }
+    },
+    "number": {
+      "speed": {
+        "name": "Speed"
+      },
+      "flow": {
+        "name": "Flow"
+      },
+      "frequency": {
+        "name": "Frequency"
+      },
+      "feed_duration": {
+        "name": "Feed duration"
+      }
+    },
+    "select": {
+      "wave_mode": {
+        "name": "Wave mode",
+        "state": {
+          "classic": "Classic",
+          "sine": "Sine",
+          "random": "Random",
+          "constant": "Constant"
+        }
+      },
+      "pulse_type": {
+        "name": "Pulse type",
+        "state": {
+          "pulse": "Pulse",
+          "cross_flow": "Cross-flow"
+        }
+      }
+    },
+    "binary_sensor": {
+      "problem": {
+        "name": "Fault"
+      },
+      "program": {
+        "name": "Program"
+      }
+    },
+    "sensor": {
+      "feeding_ends": {
+        "name": "Feeding ends"
+      },
+      "clock_offset": {
+        "name": "Clock offset"
+      },
+      "linkage": {
+        "name": "Linkage",
+        "state": {
+          "independent": "Independent",
+          "master": "Master",
+          "slave": "Slave"
+        }
+      }
+    },
+    "button": {
+      "sync_clock": {
+        "name": "Sync clock"
+      }
+    }
+  },
+  "services": {
+    "set_schedule": {
+      "name": "Set schedule",
+      "description": "Replaces the 24-hour program stored in the pump. The blocks must cover the whole day; use the stop mode to stop the pump on purpose.",
+      "fields": {
+        "blocks": {
+          "name": "Blocks",
+          "description": "Up to 48 time blocks. An end of 00:00 means midnight, and a block may run past midnight."
+        },
+        "start_program": {
+          "name": "Start program",
+          "description": "Turns the program on or off after saving. Leave empty to keep it as it is."
+        }
+      }
+    }
+  },
+  "selector": {
+    "blocks": {
+      "fields": {
+        "start": {
+          "name": "Start"
+        },
+        "end": {
+          "name": "End"
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Auto is for return pumps. Classic, sine, random and constant are for wavemakers."
+        },
+        "level": {
+          "name": "Speed or flow"
+        },
+        "frequency": {
+          "name": "Frequency",
+          "description": "Classic and sine only."
+        },
+        "pulse_type": {
+          "name": "Pulse type",
+          "description": "Classic only."
+        }
+      }
+    },
+    "program_mode": {
+      "options": {
+        "auto": "Auto (return pump)",
+        "classic": "Classic",
+        "sine": "Sine",
+        "random": "Random",
+        "constant": "Constant",
+        "stop": "Stop"
+      }
+    },
+    "pulse_type": {
+      "options": {
+        "pulse": "Pulse",
+        "cross_flow": "Cross-flow"
+      }
+    }
+  }
+}
